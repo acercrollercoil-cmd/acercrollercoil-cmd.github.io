@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="Organization Officer & Treasurer Dashboard for OnePass — USB HID QR Attendance Terminal, Excuse Review, and Fine Ledger." />
+  <meta property="og:title" content="Organization Officer & Treasurer — OnePass" />
+  <meta property="og:description" content="Offline-capable QR attendance terminal, excuse letter review, and digital receipt issuance for SKSU Isulan organizations." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnePass" />
+  <title>Organization Officer &amp; Treasurer — OnePass</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/organization.html" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SHARED:HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="./index.html">
+          <span class="seal-placeholder">
+            <picture>
+              <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+              <img src="./assets/onepass-logo.png" alt="OnePass SKSU Isulan Campus Logo" class="seal-img" width="48" height="48" />
+            </picture>
+          </span>
+          <div>
+            <p class="brand-title">OnePass</p>
+            <p class="brand-subtitle">Sultan Kudarat State University – Isulan Campus</p>
+          </div>
+        </a>
+
+        <div class="header-controls">
+          <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Role: Org Officer</span>
+          <button type="button" id="annotations-toggle" class="annotations-toggle" aria-pressed="true">Annotations: ON</button>
+          <button type="button" id="install-app-btn" class="btn btn--primary btn--sm install-btn" hidden>Install App</button>
+          <div class="role-switcher">
+            <label for="role-switcher">Role View:</label>
+            <select id="role-switcher" aria-label="Switch user role view">
+              <option value="./overview.html">Overview</option>
+              <option value="./student.html">Student</option>
+              <option value="./registrar.html">Registrar / Admin</option>
+              <option value="./organization.html" selected>Organization Officer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./overview.html">Overview</a>
+        <a class="nav-link" href="./student.html">Student</a>
+        <a class="nav-link" href="./registrar.html">Registrar</a>
+        <a class="nav-link" href="./organization.html" aria-current="page">Organization Officer</a>
+        <a class="nav-link" href="./styleguide.html">Styleguide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /SHARED:HEADER -->
+
+  <main id="main-content" class="container section-stack">
+    <div class="page-header">
+      <div>
+        <span class="wire-label">[ORGANIZATION OFFICER &amp; TREASURER DASHBOARD]</span>
+        <h1>Attendance Terminal, Appeals &amp; Fine Ledger</h1>
+        <p>Scoped to authorized organization records only (RA 10173 RBAC boundary).</p>
+      </div>
+      <span class="badge badge--ok">Active Org: PSITS / CSSO</span>
+    </div>
+
+    <!-- Row 1: Event Setup Form + Attendance Terminal -->
+    <section class="grid grid-2" aria-label="Event setup and attendance terminal">
+      <div class="wire-card">
+        <div class="card-head">
+          <div>
+            <span class="wire-label">[FORM · EVENT SETUP]</span>
+            <h2>Create / Configure Event</h2>
+          </div>
+        </div>
+        <form class="form-grid" onsubmit="event.preventDefault();">
+          <div class="field">
+            <label for="org-select">Organization</label>
+            <select id="org-select">
+              <option value="LSG">LSG — Local Student Government</option>
+              <option value="CSSO">CSSO — College of Computer Studies Org</option>
+              <option value="PSITS" selected>PSITS — Philippine Society of IT Students</option>
+              <option value="ESO">ESO — Engineering Students Org</option>
+              <option value="NABA">NABA — Partner Organization</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="event-title">Event Title</label>
+            <input id="event-title" type="text" value="PSITS General Assembly &amp; Tech Briefing" />
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="event-audience">Target Audience</label>
+              <select id="event-audience">
+                <option selected>BSCS / BSIT Students</option>
+                <option>All Isulan Campus (~3,000)</option>
+                <option>College-Specific</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="grace-period">Grace Period (mins)</label>
+              <input id="grace-period" type="number" value="15" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="event-datetime">Date &amp; Time</label>
+            <input id="event-datetime" type="text" value="Dec 10, 2026 · 01:00 PM" />
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" data-demo-msg="Demo: Event configuration saved to Attendance Terminal.">Save Event Setup</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Attendance Terminal Panel -->
+      <div class="wire-card">
+        <div class="card-head">
+          <div>
+            <span class="wire-label">[ATTENDANCE TERMINAL]</span>
+            <h2>USB HID Scanner &amp; Offline Sync</h2>
+          </div>
+          <div class="btn-group">
+            <span id="offline-status-badge" class="badge badge--ok">Online (Synced)</span>
+            <button type="button" id="offline-toggle" class="btn btn--sm">Simulate Offline</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 0.65rem;">
+          <label for="qr-scanner-input">[QR SCANNER INPUT] Plug-and-Play USB HID or Student ID</label>
+          <div class="scanner-row">
+            <input id="qr-scanner-input" type="text" placeholder="Scan QR or type ID (2024-01842)" />
+            <button type="button" id="simulate-scan-btn" class="btn btn--primary">Simulate Scan</button>
+          </div>
+        </div>
+
+        <div class="camera-placeholder" style="margin-bottom: 0.85rem;">
+          <strong>[CAMERA FALLBACK PLACEHOLDER]</strong><br />
+          Webcam / mobile fallback area when USB QR scanner is unavailable.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="scan-log-body">
+              <tr>
+                <td data-label="Student">Juan Dela Cruz (2024-01105)</td>
+                <td data-label="Time In">01:04 PM</td>
+                <td data-label="Time Out">04:10 PM</td>
+                <td data-label="Status"><span class="badge badge--ok">Recorded</span></td>
+              </tr>
+              <tr>
+                <td data-label="Student">Maria Santos (2024-01488)</td>
+                <td data-label="Time In">01:09 PM</td>
+                <td data-label="Time Out">—</td>
+                <td data-label="Status"><span class="badge badge--ok">Recorded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Excuse Letter Review Queue -->
+    <section class="wire-card" aria-labelledby="excuse-heading">
+      <div class="card-head">
+        <div>
+          <span class="wire-label">[TABLE · EXCUSE AND APPEAL WINDOW]</span>
+          <h2 id="excuse-heading">Excuse Letter Review Queue</h2>
+        </div>
+        <span class="badge badge--pending">Human Review Before Fine Lock</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Event</th>
+              <th>Reason</th>
+              <th>Document</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Student">Ace Arorong (2024-01842)</td>
+              <td data-label="Event">PSITS Programming Workshop</td>
+              <td data-label="Reason">Overlapping GEC 003 Exam</td>
+              <td data-label="Document"><span class="badge">[DOC PLACEHOLDER]</span></td>
+              <td data-label="Status" data-row-status><span class="badge badge--pending">Pending</span></td>
+              <td data-label="Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-review-action="approve">Approve</button>
+                  <button type="button" class="btn btn--sm" data-review-action="reject">Reject</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Student">Juan Dela Cruz (2024-01105)</td>
+              <td data-label="Event">CSSO Tech Talk</td>
+              <td data-label="Reason">Medical Certificate</td>
+              <td data-label="Document"><span class="badge">[DOC PLACEHOLDER]</span></td>
+              <td data-label="Status" data-row-status><span class="badge badge--pending">Pending</span></td>
+              <td data-label="Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-review-action="approve">Approve</button>
+                  <button type="button" class="btn btn--sm" data-review-action="reject">Reject</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Row 3: Treasurer Settlement Panel -->
+    <section class="wire-card" aria-labelledby="treasurer-heading">
+      <div class="card-head">
+        <div>
+          <span class="wire-label">[TREASURER SETTLEMENT LEDGER]</span>
+          <h2 id="treasurer-heading">Fine Ledger &amp; Digital Receipt Issuance</h2>
+        </div>
+        <button type="button" class="btn btn--sm" data-demo-msg="Demo: Clearance export (CSV/PDF) prepared for Faculty Adviser.">Export Clearance Summary</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Org &amp; Event</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Treasurer Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Student">Ace Arorong (2024-01842)</td>
+              <td data-label="Org &amp; Event">PSITS · Programming Workshop</td>
+              <td data-label="Amount">PHP 50.00</td>
+              <td data-label="Status" data-fine-status><span class="badge badge--danger">Unsettled</span></td>
+              <td data-label="Treasurer Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-settle-btn>Confirm Settlement</button>
+                  <button
+                    type="button"
+                    class="btn btn--sm"
+                    data-open-modal="receipt-modal"
+                    data-org="PSITS"
+                    data-student="Ace Arorong (2024-01842)"
+                    data-amount="PHP 50.00"
+                    data-ref="RCPT-PSITS-2026-019">
+                    Issue Digital Receipt
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Student">Maria Santos (2024-01488)</td>
+              <td data-label="Org &amp; Event">LSG · Campus Assembly</td>
+              <td data-label="Amount">PHP 75.00</td>
+              <td data-label="Status" data-fine-status><span class="badge badge--danger">Unsettled</span></td>
+              <td data-label="Treasurer Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-settle-btn>Confirm Settlement</button>
+                  <button
+                    type="button"
+                    class="btn btn--sm"
+                    data-open-modal="receipt-modal"
+                    data-org="LSG"
+                    data-student="Maria Santos (2024-01488)"
+                    data-amount="PHP 75.00"
+                    data-ref="RCPT-LSG-2026-044">
+                    Issue Digital Receipt
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Digital Receipt Modal (Native <dialog>) -->
+  <dialog id="receipt-modal" class="modal-dialog" aria-labelledby="receipt-modal-title">
+    <div class="modal-header">
+      <div>
+        <span class="wire-label">[MODAL · DIGITAL RECEIPT]</span>
+        <h2 id="receipt-modal-title">Organization Treasurer Digital Receipt</h2>
+      </div>
+      <button type="button" class="btn btn--sm" data-close-modal aria-label="Close modal">Close</button>
+    </div>
+    <div class="ticket-meta" style="grid-template-columns: 1fr;">
+      <div><span>Receipt Number</span><strong id="receipt-ref">RCPT-PSITS-2026-019</strong></div>
+      <div><span>Organization</span><strong id="receipt-org">PSITS</strong></div>
+      <div><span>Student</span><strong id="receipt-student">Ace Arorong (2024-01842)</strong></div>
+      <div><span>Amount Confirmed</span><strong id="receipt-amount">PHP 50.00</strong></div>
+    </div>
+    <p class="metric-note" style="margin-bottom: 0.75rem;">
+      Upon settlement confirmation, Organization Clearance Tracker status updates to <strong>Cleared</strong>.
+    </p>
+    <div class="btn-group">
+      <button type="button" class="btn btn--primary" data-print>Print Receipt</button>
+      <button type="button" class="btn" data-close-modal>Done</button>
+    </div>
+  </dialog>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

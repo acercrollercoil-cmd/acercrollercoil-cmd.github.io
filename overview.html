@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="Project Overview for OnePass — SKSU Isulan Campus enrollment queuing, QR event attendance, and digital organization clearance." />
+  <meta property="og:title" content="OnePass — Project Overview" />
+  <meta property="og:description" content="GEC 003 Community Tech Challenge prototype connecting existing campus hardware into one unified workflow." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnePass" />
+  <title>OnePass — Project Overview</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/overview.html" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SHARED:HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="./index.html">
+          <span class="seal-placeholder">
+            <picture>
+              <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+              <img src="./assets/onepass-logo.png" alt="OnePass SKSU Isulan Campus Logo" class="seal-img" width="48" height="48" />
+            </picture>
+          </span>
+          <div>
+            <p class="brand-title">OnePass</p>
+            <p class="brand-subtitle">Sultan Kudarat State University – Isulan Campus</p>
+          </div>
+        </a>
+
+        <div class="header-controls">
+          <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Overview</span>
+          <button type="button" id="annotations-toggle" class="annotations-toggle" aria-pressed="true">Annotations: ON</button>
+          <button type="button" id="install-app-btn" class="btn btn--primary btn--sm install-btn" hidden>Install App</button>
+          <div class="role-switcher">
+            <label for="role-switcher">Role View:</label>
+            <select id="role-switcher" aria-label="Switch user role view">
+              <option value="./overview.html" selected>Overview</option>
+              <option value="./student.html">Student</option>
+              <option value="./registrar.html">Registrar / Admin</option>
+              <option value="./organization.html">Organization Officer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./overview.html" aria-current="page">Overview</a>
+        <a class="nav-link" href="./student.html">Student</a>
+        <a class="nav-link" href="./registrar.html">Registrar</a>
+        <a class="nav-link" href="./organization.html">Organization Officer</a>
+        <a class="nav-link" href="./styleguide.html">Styleguide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /SHARED:HEADER -->
+
+  <main id="main-content" class="container section-stack">
+    <!-- Hero Section -->
+    <section class="wire-card wire-card--accent" aria-labelledby="hero-title">
+      <div class="card-head">
+        <span class="wire-label">[HERO / PROPOSAL SUMMARY]</span>
+        <span class="badge badge--ok">~3,000 Isulan Students</span>
+      </div>
+      <h1 id="hero-title" class="hero-title">
+        OnePass: An Integrated Enrollment Queuing, QR-Based Event Attendance, and Digital Student Organization Clearance System for Sultan Kudarat State University – Isulan Campus
+      </h1>
+      <p class="hero-desc">
+        A GEC 003 (Science, Technology, and Society) community tech challenge prototype connecting existing campus hardware into one unified workflow for enrollment pre-screening, QR event attendance, and organization fine/clearance tracking.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn--primary" href="./student.html">View Student Portal</a>
+        <a class="btn" href="./registrar.html">View Registrar Dashboard</a>
+        <a class="btn" href="./organization.html">View Organization Dashboard</a>
+      </div>
+    </section>
+
+    <!-- Three Core Modules -->
+    <section aria-labelledby="modules-heading">
+      <div class="card-head">
+        <h2 id="modules-heading">Three Integrated System Modules</h2>
+        <span class="wire-label">[MODULE CARDS]</span>
+      </div>
+      <div class="grid grid-3">
+        <article class="wire-card">
+          <div class="card-head">
+            <span class="wire-label">[CARD · MODULE 1]</span>
+            <span class="badge badge--ok">Target: &lt; 10 min wait</span>
+          </div>
+          <h3>1. Enrollment Queueing</h3>
+          <p class="metric-note">
+            Online pre-enrollment document submission, asynchronous registrar review, and scheduled Digital Queue Tickets with assigned date, time block, and counter.
+          </p>
+        </article>
+
+        <article class="wire-card">
+          <div class="card-head">
+            <span class="wire-label">[CARD · MODULE 2]</span>
+            <span class="badge badge--ok">Offline-Capable</span>
+          </div>
+          <h3>2. QR Event Attendance</h3>
+          <p class="metric-note">
+            Signed student QR passes scanned via existing USB HID QR scanners or camera fallback in the Attendance Terminal, caching scans offline when Wi-Fi drops.
+          </p>
+        </article>
+
+        <article class="wire-card">
+          <div class="card-head">
+            <span class="wire-label">[CARD · MODULE 3]</span>
+            <span class="badge badge--pending">Same-Day Clearance</span>
+          </div>
+          <h3>3. Clearance &amp; Fine Ledger</h3>
+          <p class="metric-note">
+            Attendance records feed the Organization Clearance Tracker across LSG, CSSO, PSITS, ESO, and NABA, with an Excuse and Appeal Window and digital receipts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stakeholders -->
+    <section aria-labelledby="stakeholders-heading">
+      <div class="card-head">
+        <h2 id="stakeholders-heading">Affected Campus Stakeholders</h2>
+        <span class="wire-label">[STAKEHOLDER CARDS]</span>
+      </div>
+      <div class="grid grid-4">
+        <article class="wire-card wire-card--muted">
+          <span class="wire-label">[CARD]</span>
+          <h3>Students (~3,000)</h3>
+          <p class="metric-note">Avoid full-day walk-in lines and multi-day pre-exam clearance runs; access mobile or printed QR passes.</p>
+        </article>
+
+        <article class="wire-card wire-card--muted">
+          <span class="wire-label">[CARD]</span>
+          <h3>Registrar Personnel</h3>
+          <p class="metric-note">Review documents asynchronously, return incomplete files with notes, and manage daily counter slots.</p>
+        </article>
+
+        <article class="wire-card wire-card--muted">
+          <span class="wire-label">[CARD]</span>
+          <h3>Org Officers &amp; Treasurers</h3>
+          <p class="metric-note">Run USB QR attendance terminals, review excuse appeals, settle fines, and issue numbered receipts.</p>
+        </article>
+
+        <article class="wire-card wire-card--muted">
+          <span class="wire-label">[CARD]</span>
+          <h3>Admin &amp; Faculty Advisers</h3>
+          <p class="metric-note">View enrollment throughput, event participation summaries, and auditable student fine logs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Existing Hardware Reused & Privacy/Inclusivity -->
+    <section class="grid grid-2" aria-label="Hardware reuse and ethical safeguards">
+      <div class="wire-card">
+        <div class="card-head">
+          <h2>Existing Hardware Reused</h2>
+          <span class="wire-label">[CALLOUT]</span>
+        </div>
+        <p class="metric-note">Zero new specialized hardware procurement required—smart workflows over buying new gadgets:</p>
+        <div class="hardware-strip">
+          <span class="badge">USB QR Scanners (HID)</span>
+          <span class="badge">Registrar Desktops</span>
+          <span class="badge">Organization Laptops</span>
+          <span class="badge">Student Smartphones</span>
+          <span class="badge">Printable QR Cards</span>
+          <span class="badge">Assisted Campus Kiosk</span>
+        </div>
+      </div>
+
+      <div class="wire-card wire-card--notice">
+        <div class="card-head">
+          <h2>Inclusivity &amp; RA 10173 Privacy</h2>
+          <span class="wire-label">[SAFEGUARDS]</span>
+        </div>
+        <p class="metric-note" style="color: var(--color-text);">
+          <strong>Zero-Exclusion Policy:</strong> Printable QR passes and on-campus assisted kiosks support students without smartphones or mobile data.
+        </p>
+        <p class="metric-note" style="margin-top: 0.45rem; color: var(--color-text);">
+          <strong>RA 10173 Compliance:</strong> Data minimization, informed consent, and role-based access ensure org officers only view their own org's attendance and fine records.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

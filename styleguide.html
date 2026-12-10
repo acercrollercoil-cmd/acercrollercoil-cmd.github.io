@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="OnePass Design System Styleguide — Tokens, buttons, badges, tables, and accessible dialog components." />
+  <title>Styleguide — OnePass</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/styleguide.html" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SHARED:HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="./index.html">
+          <span class="seal-placeholder">
+            <picture>
+              <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+              <img src="./assets/onepass-logo.png" alt="OnePass SKSU Isulan Campus Logo" class="seal-img" width="48" height="48" />
+            </picture>
+          </span>
+          <div>
+            <p class="brand-title">OnePass</p>
+            <p class="brand-subtitle">Sultan Kudarat State University – Isulan Campus</p>
+          </div>
+        </a>
+
+        <div class="header-controls">
+          <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Styleguide</span>
+          <button type="button" id="annotations-toggle" class="annotations-toggle" aria-pressed="true">Annotations: ON</button>
+          <button type="button" id="install-app-btn" class="btn btn--primary btn--sm install-btn" hidden>Install App</button>
+          <div class="role-switcher">
+            <label for="role-switcher">Role View:</label>
+            <select id="role-switcher" aria-label="Switch user role view">
+              <option value="./overview.html">Overview</option>
+              <option value="./student.html">Student</option>
+              <option value="./registrar.html">Registrar / Admin</option>
+              <option value="./organization.html">Organization Officer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./overview.html">Overview</a>
+        <a class="nav-link" href="./student.html">Student</a>
+        <a class="nav-link" href="./registrar.html">Registrar</a>
+        <a class="nav-link" href="./organization.html">Organization Officer</a>
+        <a class="nav-link" href="./styleguide.html" aria-current="page">Styleguide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /SHARED:HEADER -->
+
+  <main id="main-content" class="container section-stack">
+    <div class="page-header">
+      <div>
+        <span class="wire-label">[DESIGN SYSTEM · STYLEGUIDE]</span>
+        <h1>OnePass UI Primitives &amp; Accessibility Tokens</h1>
+        <p>Toggle "Annotations: ON/OFF" in the header to switch between wireframe and high-fidelity prototype views.</p>
+      </div>
+      <span class="badge badge--ok">WCAG 2.2 AA</span>
+    </div>
+
+    <section class="grid grid-2" aria-label="Buttons and Badges">
+      <div class="wire-card">
+        <div class="card-head">
+          <h2>Buttons</h2>
+          <span class="wire-label">[COMPONENT · BUTTON]</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn--primary" data-demo-msg="Primary action triggered.">Primary</button>
+          <button type="button" class="btn" data-demo-msg="Secondary action triggered.">Secondary</button>
+          <button type="button" class="btn btn--warn" data-demo-msg="Warning action triggered.">Warning</button>
+          <button type="button" class="btn btn--sm" disabled>Disabled</button>
+        </div>
+      </div>
+
+      <div class="wire-card">
+        <div class="card-head">
+          <h2>Status Badges</h2>
+          <span class="wire-label">[COMPONENT · BADGE]</span>
+        </div>
+        <div class="btn-group">
+          <span class="badge badge--ok">Cleared / Approved</span>
+          <span class="badge badge--pending">Pending / Cached</span>
+          <span class="badge badge--danger">Unsettled / Returned</span>
+          <span class="badge">Neutral</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wire-card" aria-label="Dialog Modal Demo">
+      <div class="card-head">
+        <h2>Accessible Native &lt;dialog&gt;</h2>
+        <span class="wire-label">[COMPONENT · MODAL]</span>
+      </div>
+      <p class="metric-note" style="margin-bottom: 0.75rem;">
+        Uses native <code>showModal()</code> for focus trapping, Escape key closing, backdrop click dismissal, and focus return.
+      </p>
+      <button type="button" class="btn btn--primary" data-open-modal="styleguide-modal">Open Sample Dialog</button>
+    </section>
+  </main>
+
+  <dialog id="styleguide-modal" class="modal-dialog" aria-labelledby="styleguide-modal-title">
+    <div class="modal-header">
+      <div>
+        <span class="wire-label">[MODAL · SAMPLE]</span>
+        <h2 id="styleguide-modal-title">Native Dialog Focus Trap</h2>
+      </div>
+      <button type="button" class="btn btn--sm" data-close-modal aria-label="Close modal">Close</button>
+    </div>
+    <p class="metric-note" style="margin-bottom: 1rem;">
+      Keyboard focus stays inside this dialog until you press Escape, click the backdrop, or activate Done.
+    </p>
+    <div class="btn-group">
+      <button type="button" class="btn btn--primary" data-close-modal>Done</button>
+    </div>
+  </dialog>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="Student Portal for OnePass — Enrollment Queue Ticket, Printable QR Attendance Pass, Events, and Organization Clearance." />
+  <meta property="og:title" content="Student Portal — OnePass" />
+  <meta property="og:description" content="Manage enrollment pre-screening, QR attendance passes, and organization clearance at SKSU Isulan Campus." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnePass" />
+  <title>Student Portal — OnePass</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/student.html" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SHARED:HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="./index.html">
+          <span class="seal-placeholder">
+            <picture>
+              <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+              <img src="./assets/onepass-logo.png" alt="OnePass SKSU Isulan Campus Logo" class="seal-img" width="48" height="48" />
+            </picture>
+          </span>
+          <div>
+            <p class="brand-title">OnePass</p>
+            <p class="brand-subtitle">Sultan Kudarat State University – Isulan Campus</p>
+          </div>
+        </a>
+
+        <div class="header-controls">
+          <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Role: Student</span>
+          <button type="button" id="annotations-toggle" class="annotations-toggle" aria-pressed="true">Annotations: ON</button>
+          <button type="button" id="install-app-btn" class="btn btn--primary btn--sm install-btn" hidden>Install App</button>
+          <div class="role-switcher">
+            <label for="role-switcher">Role View:</label>
+            <select id="role-switcher" aria-label="Switch user role view">
+              <option value="./overview.html">Overview</option>
+              <option value="./student.html" selected>Student</option>
+              <option value="./registrar.html">Registrar / Admin</option>
+              <option value="./organization.html">Organization Officer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./overview.html">Overview</a>
+        <a class="nav-link" href="./student.html" aria-current="page">Student</a>
+        <a class="nav-link" href="./registrar.html">Registrar</a>
+        <a class="nav-link" href="./organization.html">Organization Officer</a>
+        <a class="nav-link" href="./styleguide.html">Styleguide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /SHARED:HEADER -->
+
+  <main id="main-content" class="container section-stack">
+    <div class="page-header">
+      <div>
+        <span class="wire-label">[STUDENT PORTAL]</span>
+        <h1>Student Dashboard — Juan De La Cruz</h1>
+        <p>ID: 2024-01842 · BS Computer Science (3A) · Sample Demo Profile</p>
+      </div>
+      <span class="badge badge--ok">[STATUS BADGE] Pre-Verified Enrollee</span>
+    </div>
+
+    <!-- Inclusivity Banner -->
+    <div class="wire-card wire-card--notice no-print" role="note">
+      <strong>Inclusivity Note:</strong> Printable QR pass available for students without smartphones. Assisted kiosk terminals are also available at the Registrar's Office and organization booths.
+    </div>
+
+    <!-- Tabbed Navigation -->
+    <div data-tabs class="section-stack">
+      <div class="tabs-bar" role="tablist" aria-label="Student portal modules">
+        <button type="button" class="tab-btn" role="tab" id="tab-queue" aria-controls="panel-queue" aria-selected="true" tabindex="0">1. Enrollment Queue</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false" tabindex="-1">2. QR Attendance Pass</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">3. Events &amp; Attendance</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-clearance" aria-controls="panel-clearance" aria-selected="false" tabindex="-1">4. Organization Clearance</button>
+      </div>
+
+      <!-- TAB 1: Enrollment Queue -->
+      <section id="panel-queue" class="tab-panel grid grid-2" role="tabpanel" aria-labelledby="tab-queue">
+        <div class="wire-card">
+          <div class="card-head">
+            <h2>Online Document Upload Status</h2>
+            <span class="wire-label">[CHECKLIST]</span>
+          </div>
+          <p class="metric-note" style="margin-bottom: 0.75rem;">
+            Static prototype placeholder — pre-enrollment documents checked asynchronously by Registrar staff.
+          </p>
+          <ul class="checklist">
+            <li>
+              <span>Pre-Enrollment Form (Signed)</span>
+              <span class="badge badge--ok">Approved</span>
+            </li>
+            <li>
+              <span>Grade Evaluation Slip</span>
+              <span class="badge badge--ok">Approved</span>
+            </li>
+            <li>
+              <span>Organization Clearance Certificate</span>
+              <span class="badge badge--pending">Pending (1 Org)</span>
+            </li>
+            <li>
+              <span>ID Photo / Proof of Residency</span>
+              <span class="badge badge--ok">Approved</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ticket-box">
+          <div class="card-head">
+            <h2>Digital Queue Ticket</h2>
+            <span class="wire-label">[CARD]</span>
+          </div>
+          <div class="ticket-head">
+            <strong class="ticket-code">TICKET #ISLN-042</strong>
+            <span class="badge badge--ok">[STATUS BADGE] Pre-Verified</span>
+          </div>
+          <div class="ticket-meta">
+            <div><span>Student</span><strong>Juan De La Cruz</strong></div>
+            <div><span>Assigned Counter</span><strong>Window 2 (CCS)</strong></div>
+            <div><span>Scheduled Date</span><strong>Dec 12, 2026</strong></div>
+            <div><span>Time Block</span><strong>09:00 AM – 09:30 AM</strong></div>
+          </div>
+          <p class="metric-note" style="margin-bottom: 0.75rem;">
+            Estimated counter wait: &lt; 10 minutes upon arrival within your time block.
+          </p>
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" data-print>Print Ticket</button>
+            <button type="button" class="btn" data-demo-msg="Demo: Assisted kiosk lookup code ISLN-042 copied.">Copy Ticket Code</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: QR Attendance Pass -->
+      <section id="panel-qr" class="tab-panel grid grid-2" role="tabpanel" aria-labelledby="tab-qr" hidden>
+        <div class="qr-box">
+          <span class="wire-label">[QR CODE PLACEHOLDER]</span>
+          <svg class="qr-svg" viewBox="0 0 120 120" role="img" aria-label="Sample wireframe QR pass for Juan De La Cruz">
+            <rect x="6" y="6" width="32" height="32" fill="none" stroke="#1f2421" stroke-width="5" />
+            <rect x="14" y="14" width="16" height="16" fill="#186a35" />
+            <rect x="82" y="6" width="32" height="32" fill="none" stroke="#1f2421" stroke-width="5" />
+            <rect x="90" y="14" width="16" height="16" fill="#186a35" />
+            <rect x="6" y="82" width="32" height="32" fill="none" stroke="#1f2421" stroke-width="5" />
+            <rect x="14" y="90" width="16" height="16" fill="#186a35" />
+            <rect x="46" y="12" width="10" height="10" fill="#1f2421" />
+            <rect x="62" y="18" width="12" height="12" fill="#1f2421" />
+            <rect x="48" y="42" width="24" height="24" fill="none" stroke="#1f2421" stroke-width="4" stroke-dasharray="4 2" />
+            <rect x="12" y="48" width="22" height="10" fill="#1f2421" />
+            <rect x="84" y="50" width="24" height="10" fill="#1f2421" />
+            <rect x="48" y="78" width="14" height="14" fill="#1f2421" />
+            <rect x="70" y="84" width="20" height="10" fill="#1f2421" />
+            <rect x="96" y="76" width="14" height="28" fill="#1f2421" />
+          </svg>
+          <div>
+            <strong>Juan De La Cruz</strong><br />
+            <span class="metric-note">Student ID: 2024-01842 · HMAC-SHA256 Signed Placeholder</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" data-print>Print QR Pass</button>
+            <button type="button" class="btn" data-demo-msg="Demo: Offline QR pass saved to mobile PWA.">Add to Phone</button>
+          </div>
+        </div>
+
+        <div class="wire-card">
+          <div class="card-head">
+            <h2>Printable Backup Card &amp; Usage</h2>
+            <span class="wire-label">[CARD]</span>
+          </div>
+          <p class="metric-note" style="color: var(--color-text);">
+            <strong>Printable backup card:</strong> Students without smartphones can print this QR pass as a physical ID sticker or wallet card at the campus printing station.
+          </p>
+          <ul class="checklist" style="margin-top: 0.75rem;">
+            <li><span>Compatible with USB HID QR Scanners</span><span class="badge badge--ok">Ready</span></li>
+            <li><span>Compatible with Officer Webcam / Phone</span><span class="badge badge--ok">Ready</span></li>
+            <li><span>Manual Student ID Fallback</span><span class="badge">Supported</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 3: Events & Attendance -->
+      <section id="panel-events" class="tab-panel wire-card" role="tabpanel" aria-labelledby="tab-events" hidden>
+        <div class="card-head">
+          <h2>Campus &amp; Organizational Event Attendance</h2>
+          <span class="wire-label">[TABLE]</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event Title</th>
+                <th>Organization</th>
+                <th>Date &amp; Time</th>
+                <th>Time In / Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Event Title">Campus-Wide General Assembly</td>
+                <td data-label="Organization">LSG</td>
+                <td data-label="Date &amp; Time">Oct 14, 2026 · 8:00 AM</td>
+                <td data-label="Time In / Out">07:54 AM / 11:40 AM</td>
+                <td data-label="Status"><span class="badge badge--ok">Present</span></td>
+              </tr>
+              <tr>
+                <td data-label="Event Title">CCS Tech Talk: Software Architecture</td>
+                <td data-label="Organization">CSSO</td>
+                <td data-label="Date &amp; Time">Nov 03, 2026 · 1:00 PM</td>
+                <td data-label="Time In / Out">01:02 PM / 04:15 PM</td>
+                <td data-label="Status"><span class="badge badge--ok">Present</span></td>
+              </tr>
+              <tr>
+                <td data-label="Event Title">PSITS Programming Workshop</td>
+                <td data-label="Organization">PSITS</td>
+                <td data-label="Date &amp; Time">Nov 18, 2026 · 9:00 AM</td>
+                <td data-label="Time In / Out">—</td>
+                <td data-label="Status"><span class="badge badge--danger">Absent</span></td>
+              </tr>
+              <tr>
+                <td data-label="Event Title">Intramurals Opening Parade</td>
+                <td data-label="Organization">LSG / ESO</td>
+                <td data-label="Date &amp; Time">Nov 28, 2026 · 7:00 AM</td>
+                <td data-label="Time In / Out">Excused (Medical)</td>
+                <td data-label="Status"><span class="badge badge--pending">Excused</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: Organization Clearance Dashboard -->
+      <section id="panel-clearance" class="tab-panel section-stack" role="tabpanel" aria-labelledby="tab-clearance" hidden>
+        <div class="wire-card">
+          <div class="card-head">
+            <h2>Organization Clearance Tracker</h2>
+            <span class="wire-label">[CARD]</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th>Scope</th>
+                  <th>Clearance Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Organization"><span><strong>LSG</strong> (Local Student Government)</span></td>
+                  <td data-label="Scope">Campus-Wide</td>
+                  <td data-label="Clearance Status"><span class="badge badge--ok">Cleared</span></td>
+                  <td data-label="Actions"><button type="button" class="btn btn--sm" data-open-modal="receipt-modal" data-org="LSG" data-student="Juan De La Cruz (2024-01842)" data-amount="PHP 0.00 (No Fines)" data-ref="CLR-LSG-2026-081">View Receipt</button></td>
+                </tr>
+                <tr>
+                  <td data-label="Organization"><span><strong>CSSO</strong> (College of Computer Studies Org)</span></td>
+                  <td data-label="Scope">College</td>
+                  <td data-label="Clearance Status"><span class="badge badge--ok">Cleared</span></td>
+                  <td data-label="Actions"><button type="button" class="btn btn--sm" data-open-modal="receipt-modal" data-org="CSSO" data-student="Juan De La Cruz (2024-01842)" data-amount="PHP 0.00 (No Fines)" data-ref="CLR-CSSO-2026-114">View Receipt</button></td>
+                </tr>
+                <tr>
+                  <td data-label="Organization"><span><strong>PSITS</strong> (Philippine Society of IT Students)</span></td>
+                  <td data-label="Scope">Department</td>
+                  <td data-label="Clearance Status"><span class="badge badge--danger">Unsettled</span></td>
+                  <td data-label="Actions">
+                    <div class="btn-group">
+                      <button type="button" class="btn btn--sm btn--warn" data-open-modal="appeal-modal">Submit Excuse Appeal</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Organization"><span><strong>ESO</strong> (Engineering Students Org)</span></td>
+                  <td data-label="Scope">Partner Org</td>
+                  <td data-label="Clearance Status"><span class="badge badge--ok">Cleared</span></td>
+                  <td data-label="Actions"><span class="metric-note">Not applicable</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Organization"><span><strong>NABA</strong> &amp; Partner Organizations</span></td>
+                  <td data-label="Scope">Campus-Wide</td>
+                  <td data-label="Clearance Status"><span class="badge badge--pending">Pending</span></td>
+                  <td data-label="Actions"><span class="metric-note">Awaiting event close</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="wire-card">
+          <div class="card-head">
+            <h2>Itemized Fine Breakdown (Excuse and Appeal Window Open)</h2>
+            <span class="wire-label">[TABLE]</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Org</th>
+                  <th>Event / Cause</th>
+                  <th>Rate</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Org">PSITS</td>
+                  <td data-label="Event / Cause">PSITS Programming Workshop (Nov 18, 2026 · Unexcused Absence)</td>
+                  <td data-label="Rate">PHP 50.00</td>
+                  <td data-label="Status"><span class="badge badge--danger">Unsettled</span></td>
+                  <td data-label="Action"><button type="button" class="btn btn--sm" data-open-modal="appeal-modal">Submit Excuse Appeal</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="metric-note" style="margin-top: 0.6rem;">
+            RA 10173 Privacy Note: Only you and the respective organization's authorized officer/treasurer can view this fine entry.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Excuse Appeal Modal (Native <dialog>) -->
+  <dialog id="appeal-modal" class="modal-dialog" aria-labelledby="appeal-modal-title">
+    <div class="modal-header">
+      <div>
+        <span class="wire-label">[MODAL · FORM]</span>
+        <h2 id="appeal-modal-title">Submit Excuse Appeal</h2>
+      </div>
+      <button type="button" class="btn btn--sm" data-close-modal aria-label="Close modal">Close</button>
+    </div>
+    <form id="appeal-form" class="form-grid">
+      <div class="field">
+        <label for="appeal-org">Organization &amp; Event</label>
+        <textarea id="appeal-org" rows="2" readonly>PSITS — Programming Workshop (Nov 18, 2026)</textarea>
+      </div>
+      <div class="field">
+        <label for="appeal-reason">Reason for Absence</label>
+        <select id="appeal-reason" required>
+          <option value="">Select reason...</option>
+          <option value="medical">Medical Emergency</option>
+          <option value="class">Overlapping Class / Exam</option>
+          <option value="scanner">Scanner / QR Read Error</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="appeal-notes">Supporting Details</label>
+        <textarea id="appeal-notes" rows="3" placeholder="Brief explanation for officer review..."></textarea>
+      </div>
+      <div class="field">
+        <label>Supporting Document Placeholder</label>
+        <div class="camera-placeholder" style="padding: 0.6rem;">[FILE UPLOAD PLACEHOLDER — No real upload in prototype]</div>
+      </div>
+      <div class="btn-group">
+        <button type="submit" class="btn btn--primary">Submit Appeal (Demo)</button>
+        <button type="button" class="btn" data-close-modal>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Digital Receipt Modal (Native <dialog>) -->
+  <dialog id="receipt-modal" class="modal-dialog" aria-labelledby="receipt-modal-title">
+    <div class="modal-header">
+      <div>
+        <span class="wire-label">[MODAL · DIGITAL RECEIPT]</span>
+        <h2 id="receipt-modal-title">Official Digital Clearance Receipt</h2>
+      </div>
+      <button type="button" class="btn btn--sm" data-close-modal aria-label="Close modal">Close</button>
+    </div>
+    <div class="ticket-meta" style="grid-template-columns: 1fr;">
+      <div><span>Reference No.</span><strong id="receipt-ref">CLR-LSG-2026-081</strong></div>
+      <div><span>Organization</span><strong id="receipt-org">LSG</strong></div>
+      <div><span>Student</span><strong id="receipt-student">Juan De La Cruz (2024-01842)</strong></div>
+      <div><span>Amount Settled</span><strong id="receipt-amount">PHP 0.00</strong></div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn--primary" data-print>Print Receipt</button>
+      <button type="button" class="btn" data-close-modal>Done</button>
+    </div>
+  </dialog>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

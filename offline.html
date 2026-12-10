@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="Offline fallback page for OnePass — SKSU Isulan Campus." />
+  <title>Offline — OnePass SKSU Isulan Campus</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="landing-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="landing-main">
+    <section class="landing-card" aria-labelledby="offline-title">
+      <div class="landing-top">
+        <span class="wire-label">[OFFLINE FALLBACK]</span>
+        <span class="badge badge--pending">Offline Mode</span>
+      </div>
+
+      <h1 id="offline-title" class="landing-title">You Are Offline</h1>
+      <p class="landing-campus">Sultan Kudarat State University – Isulan Campus</p>
+      <p class="landing-tagline">
+        This page was not cached yet. Cached OnePass portals (Student, Registrar, Organization Attendance Terminal) remain available offline.
+      </p>
+
+      <div class="landing-actions">
+        <a class="btn btn--primary landing-enter-btn" href="./index.html">Return to Home</a>
+        <a class="btn" href="./organization.html">Open Attendance Terminal</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="OnePass — Integrated Enrollment Queuing, QR-Based Event Attendance, and Digital Student Organization Clearance prototype for SKSU Isulan Campus." />
+  <meta property="og:title" content="OnePass — SKSU Isulan Campus" />
+  <meta property="og:description" content="Integrated Enrollment Queuing, QR Event Attendance, and Digital Organization Clearance prototype for Sultan Kudarat State University – Isulan Campus." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnePass" />
+  <title>OnePass — SKSU Isulan Campus</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="preload" href="./assets/onepass-logo.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="landing-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="landing-main">
+    <section class="landing-card" aria-labelledby="landing-title">
+      <div class="landing-top">
+        <span class="wire-label">[LANDING PAGE]</span>
+        <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Wireframe</span>
+      </div>
+
+      <div class="landing-logo-wrap">
+        <picture>
+          <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+          <img
+            src="./assets/onepass-logo.png"
+            alt="OnePass — Sultan Kudarat State University Isulan Campus Logo"
+            class="landing-logo"
+            width="204"
+            height="204"
+          />
+        </picture>
+      </div>
+
+      <h1 id="landing-title" class="landing-title">OnePass</h1>
+      <p class="landing-campus">Sultan Kudarat State University – Isulan Campus</p>
+      <p class="landing-tagline">
+        Integrated Enrollment Queuing · QR Event Attendance · Digital Organization Clearance
+      </p>
+
+      <div class="landing-actions">
+        <a class="btn btn--primary landing-enter-btn" href="./overview.html">Enter Prototype</a>
+        <button type="button" id="install-app-btn" class="btn install-btn" hidden>Install App</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

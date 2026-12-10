@@ -1,0 +1,54 @@
+{
+  "name": "OnePass — SKSU Isulan Campus",
+  "short_name": "OnePass",
+  "description": "Integrated Enrollment Queuing, QR-Based Event Attendance, and Digital Student Organization Clearance prototype for Sultan Kudarat State University – Isulan Campus.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f6f3",
+  "theme_color": "#186a35",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Student Portal",
+      "short_name": "Student",
+      "description": "Open Enrollment Queue, QR Pass, and Organization Clearance",
+      "url": "./student.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Registrar Dashboard",
+      "short_name": "Registrar",
+      "description": "Open Document Review Inbox and Queue Caller",
+      "url": "./registrar.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Organization Officer",
+      "short_name": "Org Officer",
+      "description": "Open Attendance Terminal, Excuse Queue, and Fine Ledger",
+      "url": "./organization.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

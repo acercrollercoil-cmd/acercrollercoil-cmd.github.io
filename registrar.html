@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-annotations="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#186a35" />
+  <meta name="description" content="Registrar & Admin Dashboard for OnePass — Asynchronous document review, live lobby counter queue caller, and audit log." />
+  <meta property="og:title" content="Registrar Dashboard — OnePass" />
+  <meta property="og:description" content="Asynchronous document verification and counter queue management for ~3,000 SKSU Isulan Campus enrollees." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnePass" />
+  <title>Registrar Dashboard — OnePass</title>
+  <link rel="canonical" href="https://acercrollercoil-cmd.github.io/registrar.html" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SHARED:HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="./index.html">
+          <span class="seal-placeholder">
+            <picture>
+              <source srcset="./assets/onepass-logo.webp" type="image/webp" />
+              <img src="./assets/onepass-logo.png" alt="OnePass SKSU Isulan Campus Logo" class="seal-img" width="48" height="48" />
+            </picture>
+          </span>
+          <div>
+            <p class="brand-title">OnePass</p>
+            <p class="brand-subtitle">Sultan Kudarat State University – Isulan Campus</p>
+          </div>
+        </a>
+
+        <div class="header-controls">
+          <span class="demo-pill" aria-label="Demo mode indicator">Demo Mode · Role: Registrar</span>
+          <button type="button" id="annotations-toggle" class="annotations-toggle" aria-pressed="true">Annotations: ON</button>
+          <button type="button" id="install-app-btn" class="btn btn--primary btn--sm install-btn" hidden>Install App</button>
+          <div class="role-switcher">
+            <label for="role-switcher">Role View:</label>
+            <select id="role-switcher" aria-label="Switch user role view">
+              <option value="./overview.html">Overview</option>
+              <option value="./student.html">Student</option>
+              <option value="./registrar.html" selected>Registrar / Admin</option>
+              <option value="./organization.html">Organization Officer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./overview.html">Overview</a>
+        <a class="nav-link" href="./student.html">Student</a>
+        <a class="nav-link" href="./registrar.html" aria-current="page">Registrar</a>
+        <a class="nav-link" href="./organization.html">Organization Officer</a>
+        <a class="nav-link" href="./styleguide.html">Styleguide</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /SHARED:HEADER -->
+
+  <main id="main-content" class="container section-stack">
+    <div class="page-header">
+      <div>
+        <span class="wire-label">[REGISTRAR / ADMIN DASHBOARD]</span>
+        <h1>Enrollment Pre-Screening &amp; Queue Console</h1>
+        <p>Asynchronous document verification and counter queue management for ~3,000 Isulan Campus enrollees.</p>
+      </div>
+      <span class="badge badge--ok">Desktop Workstation View</span>
+    </div>
+
+    <!-- Metrics Row -->
+    <section class="grid grid-4" aria-label="Enrollment metrics">
+      <article class="wire-card">
+        <span class="wire-label">[METRIC]</span>
+        <p class="metric-value">28</p>
+        <p class="metric-note"><strong>Pending Document Reviews</strong></p>
+      </article>
+      <article class="wire-card">
+        <span class="wire-label">[METRIC]</span>
+        <p class="metric-value">120 / 150</p>
+        <p class="metric-note"><strong>Today’s Queue Slots</strong></p>
+      </article>
+      <article class="wire-card">
+        <span class="wire-label">[METRIC]</span>
+        <p class="metric-value">94</p>
+        <p class="metric-note"><strong>Students Served Today</strong></p>
+      </article>
+      <article class="wire-card wire-card--accent">
+        <span class="wire-label">[METRIC]</span>
+        <p class="metric-value">7 min</p>
+        <p class="metric-note"><strong>Average Wait Time</strong> (Target: &lt; 10 min)</p>
+      </article>
+    </section>
+
+    <!-- Document Review Inbox -->
+    <section class="wire-card" aria-labelledby="inbox-heading">
+      <div class="card-head">
+        <div>
+          <span class="wire-label">[TABLE · DOCUMENT REVIEW INBOX]</span>
+          <h2 id="inbox-heading">Asynchronous Document Review Inbox</h2>
+        </div>
+        <span class="badge">RA 10173 Scoped Access</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Requirement</th>
+              <th>Status</th>
+              <th>Submitted Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Student">Juan Dela Cruz (2024-01105)</td>
+              <td data-label="Requirement">Grade Evaluation Slip + Pre-Enrollment Form</td>
+              <td data-label="Status" data-row-status><span class="badge badge--pending">Pending Review</span></td>
+              <td data-label="Submitted Date">Dec 09, 2026</td>
+              <td data-label="Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-review-action="approve">Approve</button>
+                  <button type="button" class="btn btn--sm" data-review-action="return">Return with Notes</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Student">Maria Santos (2024-01488)</td>
+              <td data-label="Requirement">Organization Clearance + Form 138</td>
+              <td data-label="Status" data-row-status><span class="badge badge--pending">Pending Review</span></td>
+              <td data-label="Submitted Date">Dec 09, 2026</td>
+              <td data-label="Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-review-action="approve">Approve</button>
+                  <button type="button" class="btn btn--sm" data-review-action="return">Return with Notes</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Student">Ace Arorong (2024-01842)</td>
+              <td data-label="Requirement">Pre-Enrollment Form (BSCS-3A)</td>
+              <td data-label="Status" data-row-status><span class="badge badge--ok">Approved</span></td>
+              <td data-label="Submitted Date">Dec 08, 2026</td>
+              <td data-label="Actions">
+                <div class="btn-group">
+                  <button type="button" class="btn btn--sm btn--primary" data-review-action="approve">Approve</button>
+                  <button type="button" class="btn btn--sm" data-review-action="return">Return with Notes</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Queue Management & Throughput -->
+    <section class="grid grid-2" aria-label="Queue management and throughput">
+      <div class="wire-card">
+        <div class="card-head">
+          <div>
+            <span class="wire-label">[QUEUE MANAGEMENT]</span>
+            <h2>Live Lobby Counter Caller</h2>
+          </div>
+          <button type="button" id="call-next-btn" class="btn btn--primary btn--sm">Call Next Student</button>
+        </div>
+
+        <div class="form-grid form-grid--2" style="margin-bottom: 0.75rem;">
+          <div class="field">
+            <label for="slot-cap">Daily Slot Cap</label>
+            <input id="slot-cap" type="number" value="150" />
+          </div>
+          <div class="field">
+            <label for="counter-select">Counter Assignment</label>
+            <select id="counter-select">
+              <option>Window 1 — General / CAS</option>
+              <option selected>Window 2 — CCS / BSCS</option>
+              <option>Window 3 — Engineering / Assisted Kiosk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Student</th>
+                <th>Time Block</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody id="live-queue-body">
+              <tr data-queue-state="serving">
+                <td data-label="Ticket">#ISLN-041</td>
+                <td data-label="Student">Maria Santos</td>
+                <td data-label="Time Block">08:30–09:00 AM</td>
+                <td data-label="State"><span class="badge badge--ok">Now Serving</span></td>
+              </tr>
+              <tr data-queue-state="waiting">
+                <td data-label="Ticket">#ISLN-042</td>
+                <td data-label="Student">Ace Arorong</td>
+                <td data-label="Time Block">09:00–09:30 AM</td>
+                <td data-label="State"><span class="badge badge--pending">Waiting</span></td>
+              </tr>
+              <tr data-queue-state="waiting">
+                <td data-label="Ticket">#ISLN-043</td>
+                <td data-label="Student">Juan Dela Cruz</td>
+                <td data-label="Time Block">09:00–09:30 AM</td>
+                <td data-label="State"><span class="badge badge--pending">Waiting</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="wire-card">
+        <div class="card-head">
+          <div>
+            <span class="wire-label">[SUMMARY · CHART PLACEHOLDER]</span>
+            <h2>Enrollment Throughput by Window</h2>
+          </div>
+          <span class="badge">Daily Snapshot</span>
+        </div>
+        <p class="metric-note" style="margin-bottom: 0.85rem;">
+          Staggered college/year-level enrollment windows prevent peak-hour congestion.
+        </p>
+
+        <div class="bar-row">
+          <span>BSCS / CCS</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width: 82%;"></div></div>
+          <strong>82%</strong>
+        </div>
+        <div class="bar-row">
+          <span>Engineering</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width: 68%;"></div></div>
+          <strong>68%</strong>
+        </div>
+        <div class="bar-row">
+          <span>IT / Partner</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width: 74%;"></div></div>
+          <strong>74%</strong>
+        </div>
+        <div class="bar-row">
+          <span>Assisted Kiosk</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width: 45%;"></div></div>
+          <strong>45%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit Log Placeholder -->
+    <section class="wire-card" aria-labelledby="audit-heading">
+      <div class="card-head">
+        <div>
+          <span class="wire-label">[TABLE · AUDIT LOG]</span>
+          <h2 id="audit-heading">Immutable Registrar Audit Log (Placeholder)</h2>
+        </div>
+        <span class="badge">RBAC Logged</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Staff Account</th>
+              <th>Action</th>
+              <th>Target Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Timestamp">Dec 09, 2026 · 09:12 AM</td>
+              <td data-label="Staff Account">Registrar_Staff_02</td>
+              <td data-label="Action">Approved Pre-Enrollment Form</td>
+              <td data-label="Target Record">2024-01842 (Ace Arorong)</td>
+            </tr>
+            <tr>
+              <td data-label="Timestamp">Dec 09, 2026 · 09:05 AM</td>
+              <td data-label="Staff Account">Registrar_Staff_01</td>
+              <td data-label="Action">Called Ticket #ISLN-041</td>
+              <td data-label="Target Record">Window 2 (CCS)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED:FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GEC 003 – Science, Technology, and Society | Community Tech Challenge | Static prototype only.</span>
+      <span class="footer-brand">
+        <picture>
+          <source srcset="./assets/sksu-logo.webp" type="image/webp" />
+          <img src="./assets/sksu-logo.png" alt="SKSU Logo" class="footer-logo" width="22" height="22" loading="lazy" />
+        </picture>
+        <span>RA 10173 Privacy &amp; Digital Inclusivity Prototype</span>
+      </span>
+    </div>
+  </footer>
+  <!-- /SHARED:FOOTER -->
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
